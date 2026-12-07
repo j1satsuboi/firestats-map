@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    image: firestats-map:local
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+  api:
+    image: firestats-map:local
+    build: .
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
